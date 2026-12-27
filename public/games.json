@@ -2237,6 +2237,78 @@
       "name": "王国保卫战：起源",
       "cover": "https://i.ibb.co/9kdm699H/image.jpg",
       "studio": "Ironhide Game"
+    },
+    {
+      "id": "game_1798343424379_8ru1",
+      "name": "王国保卫战：复仇",
+      "cover": "https://i.ibb.co/QSRVN0g/image.jpg",
+      "studio": "王国保卫战：复仇"
+    },
+    {
+      "id": "game_1798343490301_j493",
+      "name": "王国保卫战：联盟",
+      "cover": "https://i.ibb.co/xKPrWXQW/image.jpg",
+      "studio": "王国保卫战：联盟"
+    },
+    {
+      "id": "game_1798343684108_pjpw",
+      "name": "小马岛",
+      "cover": "https://i.ibb.co/gFc0wKD4/image.jpg",
+      "studio": "小马岛"
+    },
+    {
+      "id": "game_1798343719286_suva",
+      "name": "黯井微光",
+      "cover": "https://i.ibb.co/qMdW2cxL/image.jpg",
+      "studio": "黯井微光"
+    },
+    {
+      "id": "game_1798343752926_ru0s",
+      "name": "影之刃零",
+      "cover": "https://i.ibb.co/hRkdnHz8/image.jpg",
+      "studio": "影之刃零"
+    },
+    {
+      "id": "game_1798343860361_043q",
+      "name": "秘奥：秘宇奥忆",
+      "cover": "https://i.ibb.co/LXVPWsGk/image.jpg",
+      "studio": "秘奥：秘宇奥忆"
+    },
+    {
+      "id": "game_1798343941662_b0hp",
+      "name": "最终幻想7：重生",
+      "cover": "https://i.ibb.co/N6NDwdh4/7.jpg",
+      "studio": "最终幻想7：重生"
+    },
+    {
+      "id": "game_1798343994540_sifx",
+      "name": "MONOMOON: 幻月迷踪",
+      "cover": "https://i.ibb.co/SDYs3Bcg/MONOMOON.jpg",
+      "studio": "MONOMOON: 幻月迷踪"
+    },
+    {
+      "id": "game_1798344038034_64ed",
+      "name": "巫师三：重制版",
+      "cover": "https://i.ibb.co/8gSD1KpM/image.jpg",
+      "studio": "巫师三：重制版"
+    },
+    {
+      "id": "game_1798344133281_yfjh",
+      "name": "丝之歌DLC：悲恸之海",
+      "cover": "https://i.ibb.co/rRq5Hwm5/DLC.jpg",
+      "studio": "丝之歌DLC：悲恸之海"
+    },
+    {
+      "id": "game_1798344178035_cjwq",
+      "name": "忍者明",
+      "cover": "https://i.ibb.co/XxfHPxxG/image.jpg",
+      "studio": "忍者明"
+    },
+    {
+      "id": "game_1798344204921_rf2a",
+      "name": "星之旅",
+      "cover": "https://i.ibb.co/bj8mmhwJ/image.jpg",
+      "studio": "星之旅"
     }
   ],
   "records": [
@@ -4439,6 +4511,81 @@
       "gameId": "game_1791468689354_zozj",
       "year": 2026,
       "month": 10
+    },
+    {
+      "gameId": "game_1798343424379_8ru1",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_1798343490301_j493",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_274",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_5",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_1798343684108_pjpw",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_1798343719286_suva",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_1798343752926_ru0s",
+      "year": 2026,
+      "month": 10
+    },
+    {
+      "gameId": "game_1798343752926_ru0s",
+      "year": 2026,
+      "month": 11
+    },
+    {
+      "gameId": "game_1798343860361_043q",
+      "year": 2026,
+      "month": 11
+    },
+    {
+      "gameId": "game_1798343941662_b0hp",
+      "year": 2026,
+      "month": 11
+    },
+    {
+      "gameId": "game_1798343994540_sifx",
+      "year": 2026,
+      "month": 11
+    },
+    {
+      "gameId": "game_1798344038034_64ed",
+      "year": 2026,
+      "month": 12
+    },
+    {
+      "gameId": "game_1798344133281_yfjh",
+      "year": 2026,
+      "month": 12
+    },
+    {
+      "gameId": "game_1798344178035_cjwq",
+      "year": 2026,
+      "month": 12
+    },
+    {
+      "gameId": "game_1798344204921_rf2a",
+      "year": 2026,
+      "month": 12
     }
   ]
 }

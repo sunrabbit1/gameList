@@ -23,6 +23,7 @@ const stripDlcDemo = (name) => name.replace(DLC_DEMO_SUFFIX, '').trim();
 // 特殊名称别名映射：仅作用于"全部游戏"tab 的展示与搜索，年合集保持原名
 const NAME_ALIASES = {
     '神之天平DLC': '神之天平',
+    '丝之歌DLC：悲恸之海': '空洞骑士：丝之歌',
 };
 const applyAlias = (name) => NAME_ALIASES[name] ?? name;
 
