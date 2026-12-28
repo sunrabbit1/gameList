@@ -84,15 +84,17 @@ function onKeydown(e) {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);        /* 轻边框 */
+  background: rgba(255, 255, 255, 0.92);       /* 半透明白 + 磨砂 */
+  backdrop-filter: blur(8px);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.95);
   transition: transform 0.25s ease, box-shadow 0.15s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 .search-btn svg {
   width: 20px;
@@ -101,7 +103,7 @@ function onKeydown(e) {
 .close-x {
   font-size: 18px;
   line-height: 1;
-  color: #303133;
+  color: rgba(0, 0, 0, 0.95);
 }
 .search-bar:not(.expanded) .search-btn {
   /* 普通状态：向右偏移 50% 自身宽度，只露出左半圆 */
@@ -116,11 +118,12 @@ function onKeydown(e) {
   transform: translateX(0);
 }
 
-/* 展开态输入框：max 220px，圆角，黑色边框 */
+/* 展开态输入框：药丸造型，轻边框 + 磨砂白底 */
 .search-input-wrap {
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
   max-width: 220px;
   width: 220px;
   height: 40px;
@@ -128,7 +131,7 @@ function onKeydown(e) {
   margin-right: 8px;
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 .search-icon-inline {
   width: 16px;

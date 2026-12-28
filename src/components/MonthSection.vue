@@ -10,9 +10,11 @@ defineProps({
 <template>
   <section class="month-section">
     <h3 class="month-title">
-      <span class="line"></span>
+      <span class="line line-left"></span>
+      <span class="dot"></span>
       <span class="text">{{ monthLabel }}</span>
-      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="line line-right"></span>
     </h3>
     <div class="game-grid">
       <GameCard v-for="g in games" :key="g.id" :game="g" />
@@ -34,23 +36,42 @@ defineProps({
   gap: 14px;
   margin: 0 0 16px;
 }
+/* 两侧横线：向标签方向轻微渐显，蓝色仅作淡点缀 */
 .month-title .line {
   flex: 1;
-  max-width: 200px;
-  height: 3px;
-  background: #c0c4cc;
+  max-width: 220px;
+  height: 2px;
+  border-radius: 1px;
 }
-.month-title .text {
-  font-size: 26px;
-  font-weight: 700;
-  color: #303133;
-  letter-spacing: 2px;
+.line-left {
+  background: linear-gradient(to right, transparent, rgba(0, 117, 222, 0.22));
+}
+.line-right {
+  background: linear-gradient(to right, rgba(0, 117, 222, 0.22), transparent);
+}
+
+/* 线端装饰圆点：低透明度，不抢眼 */
+.month-title .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0075de;
+  opacity: 0.4;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.75);
-  padding: 4px 16px;
-  border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(2px);
+}
+
+/* 月份标签：低调白丸 + 轻边框，仅做分组标识，不抢海报视觉 */
+.month-title .text {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.8);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 20px;
+  border-radius: 9999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 .month-section .game-grid {
   display: grid;
@@ -70,9 +91,14 @@ defineProps({
   .month-title .line {
     max-width: 80px;
   }
+  .month-title .dot {
+    width: 5px;
+    height: 5px;
+  }
   .month-title .text {
-    font-size: 20px;
+    font-size: 18px;
     letter-spacing: 1px;
+    padding: 3px 14px;
   }
   .month-section .game-grid {
     grid-template-columns: repeat(2, 1fr);

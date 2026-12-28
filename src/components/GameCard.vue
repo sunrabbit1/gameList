@@ -41,28 +41,36 @@ function onError() {
 
 <style scoped>
 .game-card {
-  border: 5px solid #000;
-  border-radius: 8px;
+  border: 5px solid #1a1a1a;              /* 暖黑描边，比纯黑柔和，保留贴纸质感 */
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
   max-width: 240px;
   width: 100%;
   box-sizing: border-box;          /* border 计入 max-width，避免外扩 */
   min-width: 0;                     /* 允许 grid item 收缩到 0，1fr 不会被子元素内容撑大 */
+  box-shadow:
+    rgba(0, 0, 0, 0.04) 0px 4px 18px,
+    rgba(0, 0, 0, 0.027) 0px 2px 8px,
+    rgba(0, 0, 0, 0.02) 0px 0.8px 3px,
+    rgba(0, 0, 0, 0.01) 0px 0.2px 1px;
   transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.35s ease,
-    border-color 0.25s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   will-change: transform;
 }
+/* 悬停：轻微上浮 + 阴影加深（多层深阴影，自然光感） */
 .game-card:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: translateY(-4px);
   box-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.18),
-    0 4px 8px rgba(0, 0, 0, 0.1);
+    rgba(0, 0, 0, 0.01) 0px 1px 3px,
+    rgba(0, 0, 0, 0.02) 0px 3px 7px,
+    rgba(0, 0, 0, 0.02) 0px 7px 15px,
+    rgba(0, 0, 0, 0.04) 0px 14px 28px,
+    rgba(0, 0, 0, 0.05) 0px 23px 52px;
 }
 .game-card img {
   width: 100%;
@@ -70,7 +78,7 @@ function onError() {
   height: 350px;
   /* object-fit: cover; */
   display: block;
-  background: #f0f0f0;
+  background: #f6f5f4;              /* 暖白占位底色 */
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -80,7 +88,11 @@ function onError() {
   }
   .game-card:hover {
     transform: none;
-    box-shadow: none;
+    box-shadow:
+      rgba(0, 0, 0, 0.04) 0px 4px 18px,
+      rgba(0, 0, 0, 0.027) 0px 2px 8px,
+      rgba(0, 0, 0, 0.02) 0px 0.8px 3px,
+      rgba(0, 0, 0, 0.01) 0px 0.2px 1px;
   }
 }
 .game-card img.loaded {
@@ -89,11 +101,11 @@ function onError() {
 .cover-fallback {
   width: 100%;
   height: 350px;
-  background: #f0f0f0;
+  background: #f6f5f4;              /* 暖白占位底色 */
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #999;
+  color: #a39e98;                   /* 暖灰提示文字 */
   font-size: 14px;
 }
 @media (max-width: 600px) {
@@ -114,8 +126,8 @@ function onError() {
   /* overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap; */
-  border-top: 1px solid #eee;
-  color: #303133;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);   /* 更轻的内部分隔线 */
+  color: rgba(0, 0, 0, 0.95);                  /* 暖近黑，不刺眼 */
   font-family: 'Smiley Sans', -apple-system, BlinkMacSystemFont,
     'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', sans-serif;

@@ -5,6 +5,7 @@ import AppHeader from './components/AppHeader.vue';
 import SearchBar from './components/SearchBar.vue';
 import GameGrid from './components/GameGrid.vue';
 import MonthSection from './components/MonthSection.vue';
+import ParticleBackground from './components/ParticleBackground.vue';
 import { ElAlert, ElButton } from 'element-plus';
 
 // 全局状态
@@ -128,6 +129,9 @@ const countByYear = computed(() => {
 </script>
 
 <template>
+    <!-- 星尘粒子背景层（z-index: 0，不遮挡内容） -->
+    <ParticleBackground />
+
     <!-- 错误状态 -->
     <div v-if="error" class="app-error">
         <el-alert title="数据加载失败" type="error" :closable="false" show-icon>
@@ -172,10 +176,12 @@ const countByYear = computed(() => {
     padding: 40px;
     max-width: 600px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;                     /* 内容层位于粒子层（z-index: 0）之上 */
 }
 
 .error-detail {
-    color: #909399;
+    color: #615d59;                  /* 暖灰次级文字 */
     font-size: 12px;
     margin: 4px 0 8px;
 }
@@ -185,6 +191,8 @@ const countByYear = computed(() => {
     margin: 0 auto 24px;
     padding: 16px 40px;
     min-height: calc(100vh - 60px - 40px);
+    position: relative;
+    z-index: 1;                     /* 海报内容位于粒子层（z-index: 0）之上 */
 }
 
 @media (max-width: 600px) {
@@ -208,10 +216,11 @@ const countByYear = computed(() => {
 
 .count-title {
     text-align: center;
+    font-size: 24px;
     font-weight: 700;
-    margin: 24px 0 20px;
-    color: #303133;
-    letter-spacing: 1px;
+    margin: 28px 0 20px;
+    color: rgba(0, 0, 0, 0.95);      /* 暖近黑 */
+    letter-spacing: -0.25px;          /* Notion 标题微压缩 */
 }
 
 @media (max-width: 600px) {

@@ -41,13 +41,16 @@ function select(key) {
 </template>
 
 <style scoped>
+/* Notion 风格：暖白磨砂导航，1px 轻边框 + 极淡阴影，不遮挡背景图 */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #1a1a2e;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   height: 60px;                    /* 固定高度 */
   display: flex;
   align-items: center;
@@ -74,31 +77,45 @@ function select(key) {
 
 .tab-item {
   flex-shrink: 0;
+  position: relative;
   background: transparent;
   border: none;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
-  padding: 0 32px;
+  padding: 0 28px;
   height: 60px;
   line-height: 60px;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5px;
+  color: rgba(0, 0, 0, 0.55);      /* 未选中：暖灰次级文字 */
   cursor: pointer;
   transition: color 0.2s;
 }
-.tab-item:hover { color: #fff; }
-.tab-item.active { color: #fff; }
+.tab-item:hover { color: rgba(0, 0, 0, 0.95); }   /* 悬停：暖近黑 */
+.tab-item.active { color: #0075de; }              /* 选中：Notion Blue */
+
+/* 选中态底部指示条（2px 圆角短横线） */
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #0075de;
+}
 
 @media (max-width: 600px) {
   .app-header { height: 48px; }
   .year-nav { padding: 0 12px; }
   .tab-item {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     padding: 0 14px;
     height: 48px;
     line-height: 48px;
     letter-spacing: 0.5px;
   }
+  .tab-item.active::after { left: 14px; right: 14px; }
 }
 </style>
