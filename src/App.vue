@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, provide } from 'vue';
+import { ref, computed, provide, defineAsyncComponent } from 'vue';
 import { useGames } from './composables/useGames.js';
 import AppHeader from './components/AppHeader.vue';
 import SearchBar from './components/SearchBar.vue';
@@ -8,9 +8,13 @@ import MonthSection from './components/MonthSection.vue';
 import ParticleBackground from './components/ParticleBackground.vue';
 import { ElAlert, ElButton } from 'element-plus';
 
+// 3D 展厅按需异步加载：three.js 体积较大，不进入首屏主包，不影响 2D 画廊加载速度
+const Gallery3D = defineAsyncComponent(() => import('./components/Gallery3D.vue'));
+
 // 全局状态
 const activeYear = ref('all');
 const searchQuery = ref('');
+const show3D = ref(false);   // 3D 海报展厅开关
 
 // 数据加载
 const { games, loading, error, years, reload } = useGames();
@@ -107,6 +111,56 @@ const groupedByYear = computed(() => {
     return result;
 });
 
+// 按月份降序排序（月份未知排最后，其次按工作室升序）
+function compareByMonthDesc(a, b) {
+    const monthA = a.month ?? -1;
+    const monthB = b.month ?? -1;
+    if (monthA !== monthB) return monthB - monthA;
+    return (a.studio ?? '').localeCompare(b.studio ?? '', 'zh-Hans-CN');
+}
+
+// 3D 展厅分区数据：数量口径与网页版各页面完全一致
+// - 全部游戏：沿用 sortedGames（跨年按 name 去重、隐藏有本体的 DLC/DEMO），总数等于页面计数
+// - 年份合集：整年内按 name 去重（保留首次出现的月份），总数等于页面「游玩过的游戏数量」
+const gallerySections = computed(() => {
+    if (activeYear.value === 'all') {
+        const byYear = new Map();
+        for (const game of sortedGames.value) {
+            const key = game.year ?? '未知';
+            if (!byYear.has(key)) byYear.set(key, []);
+            byYear.get(key).push(game);
+        }
+        const yearKeys = [...byYear.keys()].sort((a, b) => {
+            if (a === '未知') return 1;
+            if (b === '未知') return -1;
+            return b - a;
+        });
+        return yearKeys.map((key) => ({
+            label: key === '未知' ? '年份未知' : `${key} 年`,
+            games: byYear.get(key).slice().sort(compareByMonthDesc),
+        }));
+    }
+    // 年份合集：跨月份全局去重，避免同一游戏在多个自然月重复计数
+    const sections = groupedByYear.value[activeYear.value] || [];
+    const seen = new Set();
+    const result = [];
+    for (const section of sections) {
+        const uniqueGames = [];
+        for (const game of section.games) {
+            if (seen.has(game.name)) continue;
+            seen.add(game.name);
+            uniqueGames.push(game);
+        }
+        if (uniqueGames.length > 0) {
+            result.push({
+                label: `${activeYear.value} 年 · ${section.label}`,
+                games: uniqueGames,
+            });
+        }
+    }
+    return result;
+});
+
 // 每年合集的游戏总数（按 name 去重，月份展示仍保留所有重复项）
 const countByYear = computed(() => {
     const result = {};
@@ -129,8 +183,8 @@ const countByYear = computed(() => {
 </script>
 
 <template>
-    <!-- 星尘粒子背景层（z-index: 0，不遮挡内容） -->
-    <ParticleBackground />
+    <!-- 星尘粒子背景层（z-index: 0，不遮挡内容）；3D 展厅打开时卸载以释放性能 -->
+    <ParticleBackground v-if="!show3D" />
 
     <!-- 错误状态 -->
     <div v-if="error" class="app-error">
@@ -143,7 +197,7 @@ const countByYear = computed(() => {
 
     <!-- 正常状态：header (sticky) + main 简单堆叠 -->
     <template v-else>
-        <AppHeader :years="years" v-model:activeYear="activeYear" />
+        <AppHeader :years="years" v-model:activeYear="activeYear" @open-3d="show3D = true" />
         <main class="app-main" v-loading="loading">
             <!-- 全部游戏 -->
              <Transition name="fade">
@@ -169,6 +223,9 @@ const countByYear = computed(() => {
             </Transition>
         </main>
     </template>
+
+    <!-- 3D 海报展厅：全屏无缝长廊，关闭即销毁场景释放资源 -->
+    <Gallery3D v-if="show3D" :sections="gallerySections" @close="show3D = false" />
 </template>
 
 <style scoped>

@@ -8,7 +8,7 @@ const props = defineProps({
   activeYear: { type: [String, Number], default: 'all' },
 });
 
-const emit = defineEmits(['update:activeYear']);
+const emit = defineEmits(['update:activeYear', 'open-3d']);
 
 // 全部游戏 + 各年份合集：组合成 [{ key, label }]
 const tabs = (props) => [
@@ -26,17 +26,21 @@ function select(key) {
     <!-- 只在开发环境显示上传按钮 -->
     <UploadGame v-if="isDev" class="upload-btn" />
     <nav class="year-nav">
-      <button
-        v-for="t in tabs(props)"
-        :key="t.key"
-        type="button"
-        class="tab-item"
-        :class="{ active: String(activeYear) === t.key }"
-        @click="select(t.key)"
-      >
-        {{ t.label }}
-      </button>
+      <div class="year-tabs">
+        <button
+          v-for="t in tabs(props)"
+          :key="t.key"
+          type="button"
+          class="tab-item"
+          :class="{ active: String(activeYear) === t.key }"
+          @click="select(t.key)"
+        >
+          {{ t.label }}
+        </button>
+      </div>
     </nav>
+    <!-- 进入 3D 海报展厅 -->
+    <button type="button" class="mode-btn" @click="emit('open-3d')">3D 展厅</button>
   </header>
 </template>
 
@@ -54,7 +58,8 @@ function select(key) {
   height: 60px;                    /* 固定高度 */
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
   overflow: hidden;
 }
 .upload-btn {
@@ -64,16 +69,37 @@ function select(key) {
   transform: translateY(-50%);
   z-index: 10;
 }
+/* 3D 展厅入口：独立于年份标签滚动区之外的胶囊按钮，使用 Notion Blue 主色 */
+.mode-btn {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #0075de;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 117, 222, 0.28);
+  transition: background 0.2s;
+}
+.mode-btn:hover { background: #005bab; }
 .year-nav {
-  display: flex;                  /* 横向排列 */
-  align-items: center;
-  gap: 0;
-  padding: 0 40px;
-  max-width: 100%;
+  flex: 1;                        /* 占据按钮左侧全部空间，标签只在此区域内滚动，不与按钮重叠 */
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .year-nav::-webkit-scrollbar { display: none; }
+.year-tabs {
+  display: flex;                  /* 横向排列，空间足够时居中，超出时可完整滚动 */
+  align-items: center;
+  width: max-content;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
 .tab-item {
   flex-shrink: 0;
@@ -106,8 +132,17 @@ function select(key) {
 }
 
 @media (max-width: 600px) {
-  .app-header { height: 48px; }
-  .year-nav { padding: 0 12px; }
+  .app-header {
+    height: 48px;
+    gap: 6px;
+    padding: 0 8px 0 6px;
+  }
+  .year-tabs { padding: 0 4px; }
+  .mode-btn {
+    margin-left: 0;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
   .tab-item {
     font-size: 15px;
     font-weight: 600;
